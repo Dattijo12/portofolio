@@ -12,8 +12,8 @@ import {
 } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
-// Replace this placeholder with your actual Web3Forms Access Key from https://web3forms.com/
-const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+// Web3Forms public access key for direct form submission
+const WEB3FORMS_ACCESS_KEY = 'd1bd2cea-d434-43ae-b43b-de2ddb23a836';
 
 const INITIAL_FORM = {
   name: '',
@@ -111,15 +111,6 @@ export default function Contact() {
       return;
     }
 
-    if (WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-      setStatus({
-        type: 'error',
-        message:
-          'Contact form is not configured yet. Add your WEB3FORMS_ACCESS_KEY in src/components/Contact.jsx or email me directly.',
-      });
-      return;
-    }
-
     setStatus({ type: 'submitting', message: '' });
 
     try {
@@ -151,14 +142,13 @@ export default function Contact() {
       } else {
         setStatus({
           type: 'error',
-          message:
-            result.message || 'Unable to send your message right now. Please try emailing directly.',
+          message: 'Unable to send message right now. Please email me directly at dattijoahmad9@gmail.com.',
         });
       }
     } catch {
       setStatus({
         type: 'error',
-        message: 'Network error while sending your message. Please try emailing directly.',
+        message: 'Unable to send message right now. Please email me directly at dattijoahmad9@gmail.com.',
       });
     }
   };
